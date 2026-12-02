@@ -1,7 +1,7 @@
 # InteractUp Nexus — Reimagining `interactup.in`
 
-> **A mature, stakeholder-driven digital launchpad for [InteractUp](https://www.interactup.in), a registered national-level youth empowerment NGO.**  
-> Built for the **InteractUp Nexus National Hackathon (Round 1)** by **Team `givemehat`**.
+> **A stakeholder-driven digital launchpad for [InteractUp](https://www.interactup.in), a registered national-level youth empowerment NGO.**  
+> Built by **Rajnish Singh (`givemehat`)** for the **InteractUp Nexus National Hackathon (Round 1)**.
 
 [![Live Website](https://img.shields.io/badge/Live_Demo-GitHub_Pages-1E3A8A?style=for-the-badge)](https://givemehat.github.io/interactup-reimagined/)
 [![Watch Walkthrough](https://img.shields.io/badge/Walkthrough-YouTube-DC2626?style=for-the-badge)](https://youtu.be/mmT0Y1MTHiY?si=QQ09yWVhKbPihzKY)
@@ -11,7 +11,7 @@
 
 ---
 
-## Quick Links for Judges
+## Quick Links
 
 | Resource | Link |
 |---|---|
@@ -22,9 +22,9 @@
 
 ---
 
-## Why Reimagine InteractUp?
+## Why I Reimagined InteractUp
 
-InteractUp serves four distinct stakeholder groups, yet traditional NGO websites show everyone the exact same static landing page. **InteractUp Nexus** reorganizes the entire experience around **who the visitor is**—turning passive browsing into clear, role-specific action.
+InteractUp serves four very different groups, yet its current website shows every visitor the same static landing page. When I started designing **InteractUp Nexus**, my goal was to turn that single page into a **role-aware national launchpad** where each visitor immediately sees what matters to them and has a clear next step.
 
 | Stakeholder Track | What They See Immediately | Primary Action |
 |---|---|---|
@@ -35,28 +35,28 @@ InteractUp serves four distinct stakeholder groups, yet traditional NGO websites
 
 ---
 
-## Key Features Implemented
+## What I Built
 
 1. **Interactive Constellation Hero (`src/components/NexusCanvas.tsx`)**
-   - A subtle, 60fps cursor-reactive HTML5 Canvas particle network representing students, campuses, brands, and communities connecting in real time.
+   - A subtle, 60fps cursor-reactive HTML5 Canvas particle network representing students, campuses, brands, and communities coming together.
 2. **Dynamic Four-Stakeholder Track Switcher (`src/App.tsx`)**
-   - Switching between **Students**, **Colleges**, **Brands & Partners**, and **Communities** updates the hero headline, impact KPIs, call-to-action, and the 3-card pillar breakdown instantaneously without page reloads.
+   - Switching between **Students**, **Colleges**, **Brands & Partners**, and **Communities** updates the hero headline, impact KPIs, call-to-action, and the 3-card pillar breakdown instantaneously without reloading the page.
 3. **Filterable Competitions & Summits Explorer (`src/App.tsx`)**
    - Search bar + category filters (`All`, `Hackathon`, `Summit`, `Leadership`, `Case & Brand`).
-   - Clicking **View Program Brief** opens a clean detail modal with highlights, deadlines, and direct application flow.
+   - Clicking **View Program Brief** opens a clean detail modal with highlights, deadlines, and a direct application flow.
 4. **Adaptive Stakeholder Onboarding Portal (`src/components/ActionDrawer.tsx`)**
-   - A role-aware registration/partnership modal that adjusts form labels and placeholders per stakeholder and generates an instant Reference ID (e.g., `IU-XXXXX`) upon submission.
-5. **Mature Institutional UI (`src/index.css`)**
-   - Clean light-editorial palette (`#F8FAFC` background, `#FFFFFF` cards, Royal Navy `#1E3A8A` + Teal `#0D9488` accents) paired with `Plus Jakarta Sans` and `Inter` typography, built mobile-first.
+   - A role-aware registration and partnership modal that changes its form fields for each stakeholder type and generates an instant Reference ID (e.g., `IU-XXXXX`) on submit.
+5. **Institutional Editorial UI (`src/index.css`)**
+   - A clean, light palette (`#F8FAFC` background, `#FFFFFF` cards, Royal Navy `#1E3A8A` + Teal `#0D9488` accents) with `Plus Jakarta Sans` and `Inter` typography, built mobile-first so it stays readable on phones and credible for an NGO.
 
 ---
 
-## Project Structure (For Developers)
+## Project Structure
 
 ```text
 interactup-reimagined/
 ├── .github/workflows/
-│   └── deploy.yml              # Automated GitHub Actions build -> GitHub Pages deploy
+│   └── deploy.yml              # GitHub Actions build -> GitHub Pages deploy
 ├── src/
 │   ├── components/
 │   │   ├── ActionDrawer.tsx    # Role-adaptive onboarding modal + Reference ID generator
@@ -74,10 +74,10 @@ interactup-reimagined/
 
 ---
 
-## Getting Started Locally (Beginner-Friendly)
+## Getting Started Locally
 
 ### Prerequisites
-- **Node.js** `v20+` (verified on `v25.6.1`)
+- **Node.js** `v20+`
 - **npm** `v10+`
 
 ### 1. Clone & Install
@@ -97,14 +97,15 @@ Open the local URL printed in your terminal (usually `http://localhost:5173/inte
 ```bash
 npm run build
 ```
-This runs TypeScript typechecking (`tsc -b`) and bundles the static site into `dist/`.
+Runs TypeScript typechecking (`tsc -b`) and bundles the static site into `dist/`.
 
-### 4. Customize Content Easily
-All audience tracks, KPI metrics, competitions, and impact stages live in a single typed file: [`src/data/interactupData.ts`](src/data/interactupData.ts). Editing or adding a new program requires no changes to UI components.
+### 4. Customize Content
+All audience tracks, KPI metrics, competitions, and impact stages live in one typed file: [`src/data/interactupData.ts`](src/data/interactupData.ts). You can add or edit any program without touching UI components.
 
 ---
 
-## Tech Stack & AI Tools Disclosure
+## Author & AI Tools Disclosure
 
+- **Author:** Rajnish Singh ([`@givemehat`](https://github.com/givemehat))
 - **Tech Stack:** React 19, TypeScript, Vite 8, Tailwind CSS v4, Lucide React Icons, HTML5 Canvas, and GitHub Actions → GitHub Pages.
-- **AI Tools Disclosure:** An AI coding assistant (Antigravity, an LLM-based tool) was used as a support tool for UI scaffolding, component structuring, copy refinement, and TypeScript build verification. The concept, four-audience architecture, design direction, walkthrough recording, and final review/deployment were directed and verified by the author.
+- **AI Tools Disclosure:** I used an AI coding assistant (Antigravity, an LLM-based tool) as a support tool, not as the author of this project. The concept, the four-audience structure, and the design direction were decided by me. I used the assistant to speed up routine work: UI scaffolding, component structuring, copy refinement, and TypeScript build verification. I reviewed every output before keeping it, and I handled the walkthrough recording and the deployment myself.
