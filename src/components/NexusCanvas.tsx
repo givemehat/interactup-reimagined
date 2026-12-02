@@ -6,7 +6,6 @@ interface Node {
   vx: number;
   vy: number;
   r: number;
-  hue: string;
 }
 
 export function NexusCanvas() {
@@ -23,15 +22,13 @@ export function NexusCanvas() {
     let height = (canvas.height = canvas.offsetHeight);
 
     const mouse = { x: -9999, y: -9999 };
-    const hues = ['rgba(129,140,248,', 'rgba(34,211,238,', 'rgba(52,211,153,', 'rgba(232,121,249,'];
 
-    const nodes: Node[] = Array.from({ length: 56 }, (_, i) => ({
+    const nodes: Node[] = Array.from({ length: 42 }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.55,
-      vy: (Math.random() - 0.5) * 0.55,
-      r: 1.8 + Math.random() * 2.2,
-      hue: hues[i % hues.length],
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: (Math.random() - 0.5) * 0.35,
+      r: 1.5 + Math.random() * 1.5,
     }));
 
     const onResize = () => {
@@ -69,25 +66,25 @@ export function NexusCanvas() {
         const dxm = n.x - mouse.x;
         const dym = n.y - mouse.y;
         const distM = Math.hypot(dxm, dym);
-        if (distM < 130 && distM > 0) {
-          n.x += (dxm / distM) * 1.1;
-          n.y += (dym / distM) * 1.1;
+        if (distM < 110 && distM > 0) {
+          n.x += (dxm / distM) * 0.65;
+          n.y += (dym / distM) * 0.65;
         }
 
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-        ctx.fillStyle = `${n.hue}0.85)`;
+        ctx.fillStyle = 'rgba(30, 64, 175, 0.22)';
         ctx.fill();
 
         for (let j = i + 1; j < nodes.length; j++) {
           const m = nodes[j];
           const dist = Math.hypot(n.x - m.x, n.y - m.y);
-          if (dist < 135) {
-            const alpha = (1 - dist / 135) * 0.25;
+          if (dist < 130) {
+            const alpha = (1 - dist / 130) * 0.14;
             ctx.beginPath();
             ctx.moveTo(n.x, n.y);
             ctx.lineTo(m.x, m.y);
-            ctx.strokeStyle = `rgba(129, 140, 248, ${alpha})`;
+            ctx.strokeStyle = `rgba(30, 64, 175, ${alpha})`;
             ctx.lineWidth = 1;
             ctx.stroke();
           }
@@ -110,7 +107,7 @@ export function NexusCanvas() {
   return (
     <canvas
       ref={canvasRef}
-      className="pointer-events-auto absolute inset-0 h-full w-full opacity-75"
+      className="pointer-events-auto absolute inset-0 h-full w-full"
       aria-hidden="true"
     />
   );

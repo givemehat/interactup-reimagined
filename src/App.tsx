@@ -1,19 +1,20 @@
 import { useMemo, useState } from 'react';
 import {
+  ArrowRight,
   ArrowUpRight,
   Award,
   Building2,
+  CheckCircle2,
   Compass,
   Globe2,
   GraduationCap,
   Layers,
   Menu,
-  Rocket,
   Search,
-  Sparkles,
+  ShieldCheck,
   Users,
   X,
-  Zap,
+  Briefcase,
 } from 'lucide-react';
 import {
   AUDIENCES,
@@ -28,7 +29,7 @@ import { ActionDrawer } from './components/ActionDrawer';
 const AUDIENCE_ICONS: Record<AudienceId, typeof GraduationCap> = {
   students: GraduationCap,
   colleges: Building2,
-  brands: Zap,
+  brands: Briefcase,
   communities: Users,
 };
 
@@ -66,39 +67,39 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#06070d] text-slate-100">
-      {/* Top Navbar */}
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#06070d]/80 backdrop-blur-xl">
+    <div className="min-h-screen bg-[#F8FAFC] text-slate-900">
+      {/* Institutional Top Navigation */}
+      <header className="sticky top-0 z-40 border-b border-slate-200/90 bg-white/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6">
           <a href="#" className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-400 text-white shadow-lg shadow-indigo-500/25">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-800 text-white shadow-sm">
               <Compass className="h-5 w-5" />
             </div>
-            <div>
-              <span className="font-display text-lg font-bold tracking-tight text-white">
+            <div className="flex items-baseline gap-2">
+              <span className="font-display text-lg font-extrabold tracking-tight text-slate-900">
                 InteractUp
               </span>
-              <span className="ml-1.5 rounded-full border border-indigo-400/30 bg-indigo-500/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-indigo-300">
-                Nexus
+              <span className="hidden text-xs font-medium text-slate-500 sm:inline">
+                National Youth NGO
               </span>
             </div>
           </a>
 
-          <nav className="hidden items-center gap-7 text-sm font-medium text-slate-300 md:flex">
-            <a href="#ecosystem" className="transition hover:text-white">Ecosystem</a>
-            <a href="#programs" className="transition hover:text-white">Competitions</a>
-            <a href="#journey" className="transition hover:text-white">Impact Journey</a>
+          <nav className="hidden items-center gap-8 text-sm font-medium text-slate-600 md:flex">
+            <a href="#stakeholders" className="transition hover:text-slate-900">Stakeholders</a>
+            <a href="#programs" className="transition hover:text-slate-900">Programs & Summits</a>
+            <a href="#journey" className="transition hover:text-slate-900">Impact Model</a>
             <button
               onClick={() => openOnboarding(activeAudience)}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-lg shadow-indigo-500/20 transition hover:bg-indigo-500"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition hover:bg-slate-800"
             >
-              Join Nexus <ArrowUpRight className="h-3.5 w-3.5" />
+              Partner / Apply <ArrowUpRight className="h-3.5 w-3.5" />
             </button>
           </nav>
 
           <button
             onClick={() => setMobileMenuOpen((v) => !v)}
-            className="rounded-lg p-2 text-slate-300 hover:bg-white/10 md:hidden"
+            className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 md:hidden"
             aria-label="Toggle Menu"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -106,52 +107,50 @@ export default function App() {
         </div>
 
         {mobileMenuOpen && (
-          <div className="border-t border-white/10 bg-[#0a0c18] px-4 py-4 md:hidden">
-            <div className="flex flex-col gap-3 text-sm text-slate-200">
-              <a href="#ecosystem" onClick={() => setMobileMenuOpen(false)}>Ecosystem</a>
-              <a href="#programs" onClick={() => setMobileMenuOpen(false)}>Competitions</a>
-              <a href="#journey" onClick={() => setMobileMenuOpen(false)}>Impact Journey</a>
+          <div className="border-t border-slate-200 bg-white px-4 py-4 md:hidden">
+            <div className="flex flex-col gap-3 text-sm font-medium text-slate-700">
+              <a href="#stakeholders" onClick={() => setMobileMenuOpen(false)}>Stakeholders</a>
+              <a href="#programs" onClick={() => setMobileMenuOpen(false)}>Programs & Summits</a>
+              <a href="#journey" onClick={() => setMobileMenuOpen(false)}>Impact Model</a>
               <button
                 onClick={() => {
                   setMobileMenuOpen(false);
                   openOnboarding(activeAudience);
                 }}
-                className="mt-1 rounded-xl bg-indigo-600 px-4 py-2 text-center font-semibold text-white"
+                className="mt-1 rounded-xl bg-slate-900 px-4 py-2 text-center font-semibold text-white"
               >
-                Join Nexus
+                Partner / Apply
               </button>
             </div>
           </div>
         )}
       </header>
 
-      {/* Hero Section with Interactive Constellation Canvas */}
-      <section className="relative overflow-hidden border-b border-white/10">
+      {/* Hero Section */}
+      <section className="relative overflow-hidden border-b border-slate-200 bg-white">
         <NexusCanvas />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-indigo-950/20 via-[#06070d]/55 to-[#06070d]" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-blue-50/40 via-white/75 to-white" />
 
-        <div className="relative mx-auto max-w-7xl px-4 pb-20 pt-16 sm:px-6 lg:pt-24">
+        <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-14 sm:px-6 lg:pt-20">
           <div className="mx-auto max-w-3xl text-center">
-            <div className="inline-flex items-center gap-2 rounded-full border border-indigo-400/25 bg-indigo-500/10 px-3.5 py-1 text-xs font-medium text-indigo-300">
-              <Sparkles className="h-3.5 w-3.5" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-xs font-semibold text-blue-800">
+              <ShieldCheck className="h-3.5 w-3.5" />
               Registered National-Level Youth Empowerment NGO
             </div>
-            <h1 className="font-display mt-5 text-4xl font-bold tracking-tight text-white sm:text-6xl">
-              Where Youth Ambition Meets{' '}
-              <span className="bg-gradient-to-r from-indigo-400 via-cyan-300 to-emerald-300 bg-clip-text text-transparent">
-                National Execution
-              </span>
+            <h1 className="font-display mt-5 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
+              Empowering India’s Youth Through{' '}
+              <span className="text-blue-800">Structured Opportunity</span>
             </h1>
-            <p className="mt-5 text-base leading-relaxed text-slate-300 sm:text-lg">
-              InteractUp connects ambitious students, progressive colleges, forward-thinking brands, and grassroots
-              communities through national competitions, leadership cohorts, and international youth summits.
+            <p className="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg">
+              InteractUp unites students, educational institutions, corporate partners, and grassroots communities on a
+              single national platform for competitions, leadership cohorts, entrepreneurship, and global summits.
             </p>
           </div>
 
-          {/* Interactive Audience Selector Pill Bar */}
+          {/* Stakeholder Track Switcher */}
           <div className="mx-auto mt-10 max-w-4xl">
-            <p className="mb-3 text-center text-xs font-semibold uppercase tracking-widest text-slate-400">
-              Select Your Lens To Experience InteractUp
+            <p className="mb-3 text-center text-xs font-semibold uppercase tracking-widest text-slate-500">
+              Select Your Stakeholder Track
             </p>
             <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
               {AUDIENCES.map((aud) => {
@@ -161,13 +160,13 @@ export default function App() {
                   <button
                     key={aud.id}
                     onClick={() => setActiveAudience(aud.id)}
-                    className={`flex items-center justify-center gap-2 rounded-2xl border px-3.5 py-3 text-xs font-semibold transition sm:text-sm ${
+                    className={`flex items-center justify-center gap-2 rounded-xl border px-3.5 py-3 text-xs font-semibold transition sm:text-sm ${
                       isActive
-                        ? 'border-indigo-400/60 bg-indigo-600/25 text-white shadow-lg shadow-indigo-500/20'
-                        : 'border-white/10 bg-white/5 text-slate-300 hover:border-white/25 hover:bg-white/10'
+                        ? 'border-blue-800 bg-blue-800 text-white shadow-sm'
+                        : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50'
                     }`}
                   >
-                    <Icon className="h-4 w-4 shrink-0 text-cyan-300" />
+                    <Icon className={`h-4 w-4 shrink-0 ${isActive ? 'text-blue-100' : 'text-blue-700'}`} />
                     <span>{aud.shortLabel}</span>
                   </button>
                 );
@@ -175,33 +174,31 @@ export default function App() {
             </div>
           </div>
 
-          {/* Live Dynamic Audience Spotlight Card */}
-          <div className="glass-panel mx-auto mt-8 max-w-5xl rounded-3xl p-6 sm:p-8">
+          {/* Spotlight Card */}
+          <div className="surface-card mx-auto mt-7 max-w-5xl rounded-2xl p-6 sm:p-8">
             <div className="grid gap-8 lg:grid-cols-5 lg:items-center">
               <div className="lg:col-span-3">
-                <span
-                  className={`inline-block rounded-full bg-gradient-to-r ${currentAudience.accent} px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-950`}
-                >
+                <span className="inline-block rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-700">
                   {currentAudience.badgeText}
                 </span>
-                <h2 className="font-display mt-4 text-2xl font-bold text-white sm:text-3xl">
+                <h2 className="font-display mt-3.5 text-2xl font-bold text-slate-900 sm:text-3xl">
                   {currentAudience.headline}
                 </h2>
-                <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+                <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
                   {currentAudience.description}
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <button
                     onClick={() => openOnboarding(currentAudience.id)}
-                    className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-slate-200"
+                    className="inline-flex items-center gap-2 rounded-xl bg-blue-800 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-900"
                   >
-                    {currentAudience.ctaText} <ArrowUpRight className="h-4 w-4" />
+                    {currentAudience.ctaText} <ArrowRight className="h-4 w-4" />
                   </button>
                   <a
                     href="#programs"
-                    className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-white/10"
+                    className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
                   >
-                    View Active Tracks
+                    Browse Programs
                   </a>
                 </div>
               </div>
@@ -210,60 +207,73 @@ export default function App() {
                 {currentAudience.metrics.map((m) => (
                   <div
                     key={m.label}
-                    className="rounded-2xl border border-white/10 bg-white/[0.04] p-4"
+                    className="rounded-xl border border-slate-200 bg-slate-50/80 p-4"
                   >
-                    <div className="font-display text-2xl font-bold text-white sm:text-3xl">
+                    <div className="font-display text-2xl font-extrabold text-slate-900 sm:text-3xl">
                       {m.value}
                     </div>
-                    <div className="mt-1 text-xs text-slate-400">{m.label}</div>
+                    <div className="mt-0.5 text-xs font-medium text-slate-500">{m.label}</div>
                   </div>
                 ))}
               </div>
             </div>
           </div>
+
+          {/* Institutional Trust Strip */}
+          <div className="mx-auto mt-10 flex max-w-4xl flex-wrap items-center justify-center gap-x-8 gap-y-2 text-xs font-medium text-slate-500">
+            <span className="inline-flex items-center gap-1.5">
+              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" /> Registered National NGO
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" /> 180+ Partner Campuses Across 24 States
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" /> International Development Society (IDS) Network
+            </span>
+          </div>
         </div>
       </section>
 
-      {/* 4-Audience Ecosystem Deep Dive */}
-      <section id="ecosystem" className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
+      {/* 4-Stakeholder Pillars */}
+      <section id="stakeholders" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
-            <span className="text-xs font-semibold uppercase tracking-widest text-cyan-400">
-              4-Pillar Architecture
+            <span className="text-xs font-bold uppercase tracking-widest text-blue-800">
+              Stakeholder Architecture
             </span>
-            <h2 className="font-display mt-2 text-3xl font-bold text-white sm:text-4xl">
-              Built For Every Stakeholder in Youth Empowerment
+            <h2 className="font-display mt-2 text-3xl font-bold text-slate-900 sm:text-4xl">
+              Designed for Every Pillar of the Ecosystem
             </h2>
           </div>
-          <p className="max-w-md text-sm text-slate-400">
-            Currently viewing value pillars for{' '}
-            <span className="font-semibold text-indigo-300">{currentAudience.label}</span>. Switch lenses above or below.
+          <p className="max-w-md text-sm text-slate-600">
+            Showing dedicated offerings for{' '}
+            <span className="font-semibold text-blue-800">{currentAudience.label}</span>.
           </p>
         </div>
 
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {currentAudience.pillars.map((pillar, idx) => (
-            <div key={pillar.title} className="glass-panel glass-panel-hover rounded-2xl p-6">
-              <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-500/15 font-mono text-sm font-bold text-indigo-300">
+            <div key={pillar.title} className="surface-card surface-card-hover rounded-2xl p-6">
+              <div className="mb-4 flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 font-mono text-xs font-bold text-blue-800">
                 0{idx + 1}
               </div>
-              <h3 className="font-display text-lg font-bold text-white">{pillar.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-300">{pillar.detail}</p>
+              <h3 className="font-display text-lg font-bold text-slate-900">{pillar.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">{pillar.detail}</p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* Interactive Programs & Competitions Explorer */}
-      <section id="programs" className="border-y border-white/10 bg-white/[0.02] py-20">
+      {/* Programs & Competitions Directory */}
+      <section id="programs" className="border-y border-slate-200 bg-white py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <span className="text-xs font-semibold uppercase tracking-widest text-emerald-400">
-                Live & Upcoming Opportunities
+              <span className="text-xs font-bold uppercase tracking-widest text-teal-700">
+                Programs & Initiatives
               </span>
-              <h2 className="font-display mt-2 text-3xl font-bold text-white sm:text-4xl">
-                Competitions, Summits & Leadership Arenas
+              <h2 className="font-display mt-2 text-3xl font-bold text-slate-900 sm:text-4xl">
+                National Competitions, Summits & Cohorts
               </h2>
             </div>
 
@@ -273,8 +283,8 @@ export default function App() {
                 <input
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search challenges, prizes..."
-                  className="w-full rounded-xl border border-white/10 bg-[#0b0e1c] py-2 pl-9 pr-3 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none sm:w-60"
+                  placeholder="Search programs, outcomes..."
+                  className="w-full rounded-xl border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm text-slate-900 placeholder-slate-400 focus:border-blue-600 focus:outline-none sm:w-60"
                 />
               </div>
 
@@ -283,10 +293,10 @@ export default function App() {
                   <button
                     key={cat}
                     onClick={() => setSelectedCategory(cat)}
-                    className={`rounded-xl px-3 py-1.5 text-xs font-medium transition ${
+                    className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
                       selectedCategory === cat
-                        ? 'bg-indigo-600 text-white'
-                        : 'border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10'
+                        ? 'bg-slate-900 text-white'
+                        : 'border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
                     }`}
                   >
                     {cat}
@@ -300,51 +310,51 @@ export default function App() {
             {filteredPrograms.map((prog) => (
               <div
                 key={prog.id}
-                className="glass-panel glass-panel-hover flex flex-col justify-between rounded-2xl p-6"
+                className="surface-card surface-card-hover flex flex-col justify-between rounded-2xl p-6"
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-xs font-medium text-cyan-300">
+                    <span className="rounded-full border border-slate-200 bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">
                       {prog.category}
                     </span>
                     <span
                       className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${
                         prog.status === 'Live Now'
-                          ? 'bg-emerald-500/20 text-emerald-300'
+                          ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                           : prog.status === 'Applications Open'
-                          ? 'bg-indigo-500/20 text-indigo-300'
-                          : 'bg-amber-500/20 text-amber-300'
+                          ? 'bg-blue-50 text-blue-700 border border-blue-200'
+                          : 'bg-amber-50 text-amber-700 border border-amber-200'
                       }`}
                     >
                       {prog.status} · Due {prog.deadline}
                     </span>
                   </div>
 
-                  <h3 className="font-display mt-4 text-xl font-bold text-white">{prog.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-300">{prog.summary}</p>
+                  <h3 className="font-display mt-4 text-xl font-bold text-slate-900">{prog.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{prog.summary}</p>
 
-                  <div className="mt-4 flex flex-wrap gap-2 text-xs text-slate-300">
-                    <span className="inline-flex items-center gap-1 rounded-lg bg-white/5 px-2.5 py-1">
-                      <Award className="h-3.5 w-3.5 text-amber-400" /> {prog.prizeOrOutcome}
+                  <div className="mt-4 flex flex-wrap gap-2 text-xs font-medium text-slate-700">
+                    <span className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1">
+                      <Award className="h-3.5 w-3.5 text-blue-700" /> {prog.prizeOrOutcome}
                     </span>
-                    <span className="inline-flex items-center gap-1 rounded-lg bg-white/5 px-2.5 py-1">
-                      <Globe2 className="h-3.5 w-3.5 text-cyan-400" /> {prog.mode}
+                    <span className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1">
+                      <Globe2 className="h-3.5 w-3.5 text-teal-700" /> {prog.mode}
                     </span>
                   </div>
                 </div>
 
-                <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4">
+                <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4">
                   <button
                     onClick={() => setSelectedProgram(prog)}
-                    className="text-xs font-semibold text-indigo-300 transition hover:text-indigo-200"
+                    className="text-xs font-semibold text-blue-800 transition hover:text-blue-900"
                   >
-                    Inspect Full Brief →
+                    View Program Brief →
                   </button>
                   <button
                     onClick={() => openOnboarding(prog.audience[0], prog.title)}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-indigo-600"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-blue-800"
                   >
-                    Register / Apply <Rocket className="h-3.5 w-3.5" />
+                    Apply / Register <ArrowUpRight className="h-3.5 w-3.5" />
                   </button>
                 </div>
               </div>
@@ -353,63 +363,63 @@ export default function App() {
         </div>
       </section>
 
-      {/* Impact Storytelling Journey */}
-      <section id="journey" className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
+      {/* Impact Model */}
+      <section id="journey" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20">
         <div className="max-w-2xl">
-          <span className="text-xs font-semibold uppercase tracking-widest text-fuchsia-400">
-            Interactive Storytelling
+          <span className="text-xs font-bold uppercase tracking-widest text-blue-800">
+            Our Operating Model
           </span>
-          <h2 className="font-display mt-2 text-3xl font-bold text-white sm:text-4xl">
-            From First Campus Idea To Global Youth Impact
+          <h2 className="font-display mt-2 text-3xl font-bold text-slate-900 sm:text-4xl">
+            From Campus Potential to Measurable Impact
           </h2>
-          <p className="mt-3 text-sm text-slate-400">
-            How InteractUp transforms fragmented student events into a unified national launchpad.
+          <p className="mt-3 text-sm text-slate-600">
+            A structured four-stage pathway connecting grassroots student talent with national and international opportunities.
           </p>
         </div>
 
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {IMPACT_JOURNEY.map((stage) => (
-            <div key={stage.step} className="glass-panel rounded-2xl p-6">
+            <div key={stage.step} className="surface-card rounded-2xl p-6">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-2xl font-bold text-indigo-400">{stage.step}</span>
-                <Layers className="h-4 w-4 text-slate-500" />
+                <span className="font-mono text-xl font-bold text-blue-800">{stage.step}</span>
+                <Layers className="h-4 w-4 text-slate-400" />
               </div>
-              <h3 className="font-display mt-4 text-lg font-bold text-white">{stage.title}</h3>
-              <div className="text-xs font-medium text-cyan-300">{stage.subtitle}</div>
-              <p className="mt-3 text-sm leading-relaxed text-slate-300">{stage.description}</p>
+              <h3 className="font-display mt-4 text-lg font-bold text-slate-900">{stage.title}</h3>
+              <div className="text-xs font-semibold text-teal-700">{stage.subtitle}</div>
+              <p className="mt-3 text-sm leading-relaxed text-slate-600">{stage.description}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-white/10 bg-[#04050a] py-12">
+      <footer className="border-t border-slate-200 bg-white py-12">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-6">
           <div>
-            <div className="font-display text-lg font-bold text-white">InteractUp Nexus</div>
-            <p className="mt-1 max-w-md text-xs text-slate-400">
-              Reimagined digital experience for InteractUp (registered national-level youth empowerment NGO). Built for
-              the InteractUp Nexus National Hackathon.
+            <div className="font-display text-lg font-bold text-slate-900">InteractUp</div>
+            <p className="mt-1 max-w-md text-xs leading-relaxed text-slate-500">
+              Registered national-level youth empowerment NGO connecting students, colleges, brands, and communities.
+              Reimagined for the InteractUp Nexus National Hackathon.
             </p>
           </div>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-2.5">
             <button
               onClick={() => openOnboarding('students')}
-              className="rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-slate-200 transition hover:bg-white/10"
+              className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
             >
               Student Track
             </button>
             <button
               onClick={() => openOnboarding('colleges')}
-              className="rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-slate-200 transition hover:bg-white/10"
+              className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
             >
-              Campus Chapter
+              Campus Chapters
             </button>
             <button
               onClick={() => openOnboarding('brands')}
-              className="rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-slate-200 transition hover:bg-white/10"
+              className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
             >
-              Brand Partnership
+              Corporate & CSR
             </button>
           </div>
         </div>
@@ -417,28 +427,28 @@ export default function App() {
 
       {/* Program Details Modal */}
       {selectedProgram && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
-          <div className="glass-panel relative w-full max-w-lg rounded-2xl p-6">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
+          <div className="surface-card relative w-full max-w-lg rounded-2xl p-6">
             <button
               onClick={() => setSelectedProgram(null)}
-              className="absolute right-4 top-4 rounded-lg p-1.5 text-slate-400 hover:bg-white/10 hover:text-white"
+              className="absolute right-4 top-4 rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
               aria-label="Close details"
             >
               <X className="h-5 w-5" />
             </button>
-            <span className="rounded-full bg-indigo-500/20 px-2.5 py-1 text-xs font-semibold text-indigo-300">
+            <span className="rounded-full border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-800">
               {selectedProgram.category} · {selectedProgram.status}
             </span>
-            <h3 className="font-display mt-3 text-2xl font-bold text-white">
+            <h3 className="font-display mt-3 text-2xl font-bold text-slate-900">
               {selectedProgram.title}
             </h3>
-            <p className="mt-2 text-sm text-slate-300">{selectedProgram.summary}</p>
-            <div className="mt-4 space-y-2 rounded-xl border border-white/10 bg-white/5 p-4">
-              <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                Key Highlights
+            <p className="mt-2 text-sm text-slate-600">{selectedProgram.summary}</p>
+            <div className="mt-4 space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-4">
+              <div className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                Program Highlights
               </div>
               {selectedProgram.highlights.map((h) => (
-                <div key={h} className="text-sm text-slate-200">
+                <div key={h} className="text-sm text-slate-700">
                   • {h}
                 </div>
               ))}
@@ -446,7 +456,7 @@ export default function App() {
             <div className="mt-5 flex justify-end gap-3">
               <button
                 onClick={() => setSelectedProgram(null)}
-                className="rounded-xl border border-white/15 px-4 py-2 text-xs font-semibold text-slate-300 hover:bg-white/10"
+                className="rounded-xl border border-slate-300 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
               >
                 Close
               </button>
@@ -456,7 +466,7 @@ export default function App() {
                   setSelectedProgram(null);
                   openOnboarding(p.audience[0], p.title);
                 }}
-                className="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-500"
+                className="rounded-xl bg-blue-800 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-900"
               >
                 Apply Now
               </button>
@@ -465,7 +475,7 @@ export default function App() {
         </div>
       )}
 
-      {/* Dynamic Onboarding Action Drawer */}
+      {/* Stakeholder Onboarding Drawer */}
       <ActionDrawer
         open={drawerOpen}
         initialAudience={activeAudience}
